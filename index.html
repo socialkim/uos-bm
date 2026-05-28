@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울시립대 · AI 신사업 아이디어 탐색 실습 (120분)</title>
+<style>
+  :root{
+    --ink:#0E1A2B; --ink2:#1B2940;
+    --cream:#F5F1E8; --paper:#FAF7F0;
+    --red:#C3261E; --gold:#C9A961; --goldBright:#E5B833;
+    --navy:#1F4E79; --blue:#2E6CB5;
+    --green:#5A8C5C; --purple:#7C3AED;
+    --grey:#5A6478; --greyLight:#B8BCC7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.55}
+  code,kbd,pre{font-family:'SF Mono','Monaco','Consolas',monospace}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:3px solid var(--gold)}
+  .header-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.2px}
+  .brand .small{color:var(--greyLight);font-weight:500;font-size:13px;margin-left:8px}
+  .progress-wrap{flex:1;min-width:200px;height:10px;background:var(--ink2);border-radius:6px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--goldBright));transition:width .4s ease}
+  .progress-label{font-size:13px;color:var(--greyLight);min-width:80px;text-align:right}
+
+  /* Tabs */
+  nav.tabs{background:var(--ink2);border-bottom:1px solid #2a3a52;position:sticky;top:54px;z-index:49}
+  .tabs-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap}
+  .tab{padding:14px 18px;color:var(--greyLight);cursor:pointer;border-bottom:3px solid transparent;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;user-select:none}
+  .tab .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2a3a52;color:#fff;font-size:12px;font-weight:700}
+  .tab.active{color:#fff;border-bottom-color:var(--gold)}
+  .tab.active .num{background:var(--gold);color:var(--ink)}
+  .tab.done .num{background:var(--green);color:#fff}
+
+  /* Main layout */
+  main{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 320px;gap:24px}
+  @media (max-width:960px){main{grid-template-columns:1fr}}
+
+  /* Sidebar */
+  aside{position:sticky;top:130px;align-self:flex-start;background:var(--paper);border:1px solid #e3decf;border-radius:14px;padding:18px}
+  aside h3{margin:0 0 10px;font-size:14px;color:var(--navy);letter-spacing:.3px}
+  aside .idea-box{margin-bottom:14px}
+  aside textarea.idea{width:100%;min-height:80px;border:1px solid #e3decf;border-radius:10px;padding:10px;font-size:14px;background:#fff;resize:vertical;font-family:inherit;color:var(--ink)}
+  aside .meta{font-size:12px;color:var(--grey);margin-top:6px}
+  aside .download-btn{display:block;width:100%;margin-top:8px;background:var(--green);color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+  aside .download-btn:hover{filter:brightness(1.07)}
+  aside .reset-btn{display:block;width:100%;margin-top:8px;background:transparent;color:var(--red);border:1px solid var(--red);padding:8px 14px;border-radius:10px;font-weight:600;cursor:pointer;font-size:13px}
+
+  /* Sections */
+  section.panel{display:none}
+  section.panel.active{display:block}
+  .h-title{font-size:26px;margin:0 0 4px;color:var(--navy);font-weight:800;letter-spacing:-.3px}
+  .h-sub{color:var(--grey);margin:0 0 22px;font-size:15px}
+
+  /* Cards */
+  .card{background:#fff;border:1px solid #ece6d5;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 2px 4px rgba(14,26,43,.04)}
+  .card h2{margin:0 0 10px;font-size:18px;color:var(--ink)}
+  .card .lead{color:var(--grey);font-size:14px;margin:0 0 12px}
+  .key-points{margin:0;padding-left:18px;font-size:14.5px}
+  .key-points li{margin:6px 0}
+
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
+  .pill.theory{background:#eaf1f9;color:var(--navy)}
+  .pill.demo{background:#f3e8ff;color:var(--purple)}
+  .pill.practice{background:#fce8e6;color:var(--red)}
+  .pill.tip{background:#e8f3ea;color:var(--green)}
+
+  /* Prompt card */
+  .prompt-card{background:#0E1A2B;color:#fff;border-radius:14px;padding:18px;margin:14px 0}
+  .prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .prompt-title{font-weight:800;font-size:15px;color:var(--goldBright)}
+  .prompt-sub{font-size:12px;color:var(--greyLight);margin-top:2px}
+  .prompt-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .prompt-btn{background:var(--gold);color:var(--ink);border:0;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12.5px;white-space:nowrap}
+  .prompt-btn:hover{background:var(--goldBright)}
+  .prompt-btn.alt{background:transparent;color:var(--goldBright);border:1px solid var(--goldBright)}
+  .prompt-btn.alt:hover{background:var(--goldBright);color:var(--ink)}
+  .prompt-body{background:#0a1422;border-radius:10px;padding:14px 14px 14px 16px;font-family:'SF Mono','Monaco','Consolas',monospace;font-size:13.5px;white-space:pre-wrap;color:#e8edf5;line-height:1.6;border-left:3px solid var(--gold);max-height:340px;overflow-y:auto}
+
+  /* Input area */
+  .input-area{margin-top:12px}
+  .input-area label{display:block;font-size:13px;color:var(--grey);margin-bottom:6px;font-weight:600}
+  .input-area textarea{width:100%;min-height:110px;border:1px solid #e3decf;border-radius:10px;padding:12px;font-size:14px;background:#fffdf8;resize:vertical;font-family:inherit;color:var(--ink);line-height:1.55}
+  .input-area textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+  .input-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-top:4px}
+  .input-meta .saved{color:var(--green);font-weight:600;opacity:0;transition:opacity .3s}
+  .input-meta .saved.show{opacity:1}
+
+  /* Theory boxes */
+  .theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 4px}
+  .theory-box{background:var(--paper);border-left:4px solid var(--navy);padding:12px 14px;border-radius:8px}
+  .theory-box h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
+  .theory-box p{margin:0;font-size:13px;color:var(--grey)}
+  .theory-box.purple{border-color:var(--purple)}
+  .theory-box.purple h4{color:var(--purple)}
+  .theory-box.red{border-color:var(--red)}
+  .theory-box.red h4{color:var(--red)}
+  .theory-box.gold{border-color:var(--gold)}
+  .theory-box.gold h4{color:#7a5c1f}
+  .theory-box.green{border-color:var(--green)}
+  .theory-box.green h4{color:#3e6840}
+
+  /* Tip / quote */
+  .quote{border-left:4px solid var(--gold);padding:10px 14px;background:#fdf8e8;margin:10px 0;font-size:14.5px;color:var(--ink2);border-radius:6px}
+  .quote .by{display:block;font-size:12px;color:var(--grey);margin-top:6px}
+
+  /* Step indicator */
+  .step{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;font-size:13px}
+  .step.demo .num{background:var(--purple)}
+  .step.practice .num{background:var(--red)}
+  .step h2{margin:0;font-size:18px}
+
+  /* Welcome */
+  .welcome{background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;border-radius:14px;padding:28px;margin-bottom:18px}
+  .welcome h1{font-size:30px;margin:0 0 8px;color:#fff}
+  .welcome .sub{color:var(--greyLight);font-size:15px;margin:0 0 16px}
+  .welcome .meta-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .welcome .meta-pills span{background:rgba(255,255,255,.08);color:#fff;padding:4px 10px;border-radius:999px;font-size:12.5px}
+  .welcome .meta-pills .gold{background:var(--gold);color:var(--ink);font-weight:700}
+
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 6px}
+  .tl{background:rgba(255,255,255,.06);padding:12px 14px;border-radius:10px;border-left:3px solid var(--gold)}
+  .tl .tm{font-size:11px;color:var(--greyLight);letter-spacing:.5px;margin-bottom:4px}
+  .tl .tt{font-weight:700;font-size:14px;color:#fff}
+  .tl .td{font-size:12px;color:var(--greyLight);margin-top:4px}
+
+  /* footer in tab */
+  .next-btn{display:inline-block;background:var(--gold);color:var(--ink);padding:12px 22px;border-radius:10px;font-weight:800;cursor:pointer;border:0;margin-top:8px;font-size:15px}
+  .next-btn:hover{background:var(--goldBright)}
+  .complete-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border-radius:10px;padding:12px 16px;margin-top:16px}
+  .complete-row.done{background:#e8f3ea;border:1px solid var(--green)}
+  .complete-row label{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);cursor:pointer}
+  .complete-row input{width:18px;height:18px;cursor:pointer;accent-color:var(--green)}
+
+  /* checklist */
+  .checklist{margin:0;padding:0;list-style:none}
+  .checklist li{padding:6px 0;font-size:14px;color:var(--ink2)}
+  .checklist li::before{content:"☐ ";margin-right:6px;color:var(--grey)}
+
+  /* table */
+  .six-lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+  .six-lens .lens{background:var(--paper);border:1px solid #ece6d5;border-radius:10px;padding:12px 14px}
+  .six-lens .lens .ln{font-weight:800;color:var(--navy);font-size:14px;margin-bottom:4px}
+  .six-lens .lens .ld{font-size:12.5px;color:var(--grey)}
+
+  /* CVP template box */
+  .cvp-template{background:var(--paper);border:2px dashed var(--gold);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;color:var(--ink2);margin:12px 0}
+  .cvp-template strong{color:var(--red)}
+
+  /* mini btn copy ack */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
+  .toast.show{opacity:1}
+
+  /* small util */
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hr{border:0;border-top:1px solid #ece6d5;margin:18px 0}
+
+  details summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
+  details[open] summary{color:var(--ink)}
+  details .det-body{font-size:14px;color:var(--ink2);padding:6px 0 10px;border-left:3px solid var(--gold);padding-left:12px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      AI 신사업 아이디어 탐색 실습
+      <span class="small">서울시립대 · 김덕진 교수 · 120분</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-label"><span id="progressText">0 / 4 완료</span></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner" id="tabsInner">
+    <div class="tab active" data-tab="welcome"><span class="num">0</span> 시작</div>
+    <div class="tab" data-tab="b1"><span class="num">1</span> JTBD 정의</div>
+    <div class="tab" data-tab="b2"><span class="num">2</span> 문제 진단 6렌즈</div>
+    <div class="tab" data-tab="b3"><span class="num">3</span> CVP 선언문</div>
+    <div class="tab" data-tab="b4"><span class="num">4</span> TES + 솔루션 컨셉</div>
+  </div>
+</nav>
+
+<main>
+  <div>
+
+  <!-- ============ WELCOME ============ -->
+  <section class="panel active" id="welcome">
+    <div class="welcome">
+      <h1>오늘 우리는 AI로 신사업 아이템 1개를 완성합니다</h1>
+      <p class="sub">지난 시간 배운 린스프린트 BM 프레임워크를 이번에는 <b style="color:var(--goldBright)">ChatGPT</b>와 함께 손에 잡히는 결과물로 만듭니다.</p>
+      <div class="meta-pills">
+        <span class="gold">120분</span>
+        <span>4개 블록 × 25분</span>
+        <span>도구: ChatGPT (무료)</span>
+        <span>산출물: 본인 아이디어 1개의 CVP + 솔루션 컨셉 1장</span>
+      </div>
+      <div class="timeline">
+        <div class="tl"><div class="tm">0:00–0:10</div><div class="tt">도입</div><div class="td">지난 시간 복습 · 본인 아이디어 1줄</div></div>
+        <div class="tl"><div class="tm">0:10–0:35</div><div class="tt">Block 1. JTBD</div><div class="td">고객·과업·대안재 도출</div></div>
+        <div class="tl"><div class="tm">0:35–1:00</div><div class="tt">Block 2. 6렌즈</div><div class="td">미충족 니즈 발굴</div></div>
+        <div class="tl"><div class="tm">1:00–1:25</div><div class="tt">Block 3. CVP</div><div class="td">한 문장 선언문</div></div>
+        <div class="tl"><div class="tm">1:25–1:50</div><div class="tt">Block 4. TES + 솔루션</div><div class="td">컨셉 1장 + Magic Moment</div></div>
+        <div class="tl"><div class="tm">1:50–2:00</div><div class="tt">Wrap-up</div><div class="td">발표 · 다음 30일</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>실습 전 30초 세팅</h2>
+      <ol class="key-points">
+        <li><b>ChatGPT를 새 탭으로 엽니다.</b> <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> — 로그인 없이도 GPT-5/GPT-4o mini 무료 사용 가능.</li>
+        <li>오른쪽 사이드바의 <b>"오늘의 아이디어"</b> 칸에 본인 아이디어를 한 줄로 적습니다. <span style="color:var(--grey);font-size:13px">(예: "지방 출신 대학생을 위한 자취 식단 코치")</span></li>
+        <li>이후 각 블록에서 <span class="pill demo">검정 카드</span> 프롬프트를 <b>복사</b> → <b>ChatGPT에 붙여넣기</b> → <b>대답을 대시보드에 정리</b>.</li>
+      </ol>
+
+      <div class="quote">
+        "우리가 해야 할 일은 잠재적 시장 기회(= 문제 or 니즈)를 적극적으로 탐색하고
+        그 결과를 하나하나 진단해서 새로운 제품으로 해결할 만한 <b>진짜 문제</b>를 정의하는 것이다."
+        <span class="by">— 린스프린트 BM 프레임워크, 2026</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>AI 프롬프팅 4원칙 (오늘 실습 전 필수)</h2>
+      <div class="theory-grid">
+        <div class="theory-box"><h4>① 역할 부여</h4><p>"너는 10년차 BM 컨설턴트야" — 답변 톤·깊이가 달라진다.</p></div>
+        <div class="theory-box gold"><h4>② 맥락 충분히</h4><p>아이디어 + 타겟 + 현재 상황을 1~2문장으로 깔고 시작.</p></div>
+        <div class="theory-box purple"><h4>③ 출력 형식 지정</h4><p>"표로", "3개씩", "한 문장씩" 등 — 그래야 그대로 붙여넣을 수 있다.</p></div>
+        <div class="theory-box red"><h4>④ 한 번에 만족 X</h4><p>첫 답은 초안. "더 구체적으로", "반대 의견은?"로 2~3번 다듬기.</p></div>
+      </div>
+    </div>
+
+    <button class="next-btn" onclick="goTab('b1')">▶ Block 1. JTBD 시작하기</button>
+  </section>
+
+  <!-- ============ BLOCK 1: JTBD ============ -->
+  <section class="panel" id="b1">
+    <h1 class="h-title">Block 1. JTBD — 고객·과업·대안재 도출</h1>
+    <p class="h-sub">25분 · "고객은 제품을 사는 게 아니라, 과업을 수행하기 위해 제품을 고용한다"</p>
+
+    <div class="card">
+      <span class="pill theory">5분 이론 압축</span>
+      <h2 style="margin-top:8px">JTBD = 고객이 자신의 삶의 발전을 위해서 수행하는 '일'</h2>
+      <div class="theory-grid">
+        <div class="theory-box"><h4>기능적 과업 (Functional)</h4><p>제품을 통해 완료하고자 하는 객관적 작업. 예: 자소서 작성하기, 식사 준비하기</p></div>
+        <div class="theory-box purple"><h4>정서적 과업 (Emotional)</h4><p>과업 수행 중 충족하고자 하는 감정. 예: 불안 줄이기, 자신감 얻기</p></div>
+        <div class="theory-box gold"><h4>사회적 과업 (Social)</h4><p>달성하고자 하는 사회적 지위·소속감. 예: "준비된 지원자"로 보이기</p></div>
+      </div>
+      <div class="quote">
+        고객 → <b>이상적 기대(Desired Outcome)</b> → 과업을 수행 → 만족<br>
+        과업 옆에는 <b>관성적 대안재(Alternatives)</b>가 반드시 존재한다 (=경쟁자).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step demo"><span class="num">1</span><h2>김덕진 교수 시연 (공통 케이스: 취준생용 AI 자소서 코치)</h2></div>
+      <p class="lead">아래 프롬프트 3개를 순서대로 ChatGPT에 넣어 시연합니다. 학생은 시연을 보고 본인 아이디어용으로 갈아끼우세요.</p>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 1-1 · 타겟 고객 페르소나 도출</div>
+            <div class="prompt-sub">"누가" 부분을 구체적으로 만든다. 인구통계가 아니라 '맥락'을 본다.</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p11')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p11">너는 10년차 비즈니스 모델 디자이너야.
+
+아래 아이디어의 타겟 고객 페르소나를 1명 만들어줘.
+[아이디어]: {{IDEA}}
+
+아래 항목으로 표로 정리해줘:
+1) 이름 (가명) / 나이 / 직업·신분
+2) 가장 자주 하는 일상 행동 3가지
+3) 지금 가장 불편한 상황 (맥락 묘사, 5W1H로)
+4) 자기 자신에게 자주 하는 혼잣말 한 문장
+5) 이 사람의 "삶의 발전"은 무엇인가 (Desired Outcome)
+
+인구통계보다 '맥락'에 집중해. 인스타그램 게시물 보는 것처럼 생생하게.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 1-2 · 과업 3종 분해 (기능적 / 정서적 / 사회적)</div>
+            <div class="prompt-sub">JTBD의 3차원을 표로 정리한다. 정서적·사회적 과업이 진짜 차별화 포인트.</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p12')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p12">방금 만든 페르소나가 [{{IDEA}}] 카테고리에서 수행하는 과업을 아래 3가지로 분해해서 표로 정리해줘.
+
+[기능적 과업 (Functional Job)]
+- 객관적·본질적 작업 3개
+- 각 항목 옆에 "맥락 + 대상 + 방향" 한 줄로 명문화
+
+[정서적 과업 (Emotional Job)]
+- 과업 중 충족하고자 하는 감정 3개
+- 피하고 싶은 부정적 감정도 포함
+
+[사회적 과업 (Social Job)]
+- 달성하고자 하는 사회적 지위 / 정체성 / 소속감 3개
+
+마지막에 "이 페르소나에게 가장 큰 동기는 무엇인가" 한 문장으로 정리해줘.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 1-3 · Desired Outcome + 관성적 대안재 (Alternatives)</div>
+            <div class="prompt-sub">고객이 지금 무엇으로 과업을 수행하고 있는지 — 진짜 경쟁자를 본다.</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p13')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p13">방금 정리한 과업을 기준으로 아래 2가지를 정리해줘.
+
+[1] Desired Outcome (이상적 기대)
+- 기능적 / 정서적 / 사회적 과업 각각의 "성공 기준 + 만족 기준"을
+  "맥락 + 대상 + 기준 + 방향" 형식으로 한 줄씩 적어줘.
+- 예: "30분 안에, 한 회사 분량의 자소서 초안을, 부끄럽지 않게 쓰기"
+
+[2] 관성적 대안재 (Alternatives)
+- 고객이 지금 이 과업을 수행할 때 쓰고 있는 현실적 대안을 5가지 적어줘.
+- 동일 카테고리뿐 아니라 "그냥 참고 지내기", "친구한테 부탁하기" 같은
+  비정형 대안도 포함해.
+- 각 대안 옆에 "그 대안의 가장 큰 한계" 한 줄.
+
+마지막에 표 한 장으로 정리해줘.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step practice"><span class="num">2</span><h2>본인 아이디어 실습 (10분)</h2></div>
+      <p class="lead">위 3개 프롬프트를 본인 아이디어로 갈아끼워 ChatGPT에 넣고, ChatGPT 답을 보면서 핵심만 정리하세요. (글자 수 신경 X, 가독성만)</p>
+
+      <div class="input-area">
+        <label>1-A. 내 타겟 고객 페르소나 한 문단 (이름/맥락/혼잣말)</label>
+        <textarea id="b1_persona" placeholder="예: 김지원, 25세, 지방대 졸업 취준생. 자취방에서 새벽 2시까지 노트북 켜놓고 '이번엔 진짜 자소서 다 써야 하는데' 라며 한숨 쉬는 사람…"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b1_persona">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>1-B. 기능적 / 정서적 / 사회적 과업 (각 1개씩만)</label>
+        <textarea id="b1_jobs" placeholder="기능적: 마감 1주 전, 5개 회사 자소서 초안을 쓰기&#10;정서적: '나도 쓸 만한 사람'이라는 자신감 얻기&#10;사회적: 친구·교수에게 '준비된 지원자'로 보이기"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b1_jobs">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>1-C. Desired Outcome 한 문장 + 가장 강력한 대안재 1개 + 그 대안의 한계</label>
+        <textarea id="b1_outcome" placeholder="Desired Outcome: 30분 안에, 한 회사 분량의 자소서 초안을, 부끄럽지 않게 쓰기&#10;가장 강력한 대안재: 자소설닷컴 합격 자소서 베껴 쓰기&#10;그 한계: 내 경험이 아니라 어색하고, 표절로 걸릴 위험"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b1_outcome">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+    </div>
+
+    <div class="complete-row" id="b1_complete_row">
+      <label><input type="checkbox" id="b1_done" onchange="toggleComplete('b1')"> Block 1 완료</label>
+      <div>
+        <button class="next-btn" onclick="goTab('b2')">▶ Block 2. 문제 진단 6렌즈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 2: 6 LENSES ============ -->
+  <section class="panel" id="b2">
+    <h1 class="h-title">Block 2. 문제 진단 6렌즈 — 진짜 풀 만한 문제인가?</h1>
+    <p class="h-sub">25분 · "세상의 모든 문제가 해결할 만한 가치가 있지는 않다"</p>
+
+    <div class="card">
+      <span class="pill theory">5분 이론 압축</span>
+      <h2 style="margin-top:8px">6개 렌즈로 점수화한다</h2>
+      <div class="six-lens">
+        <div class="lens"><div class="ln">① 문제 발생 빈도</div><div class="ld">하루? 일주일? 일년? 빈도↑ = 체감↑</div></div>
+        <div class="lens"><div class="ln">② 임팩트</div><div class="ld">해결 안 되면 금전·시간·건강·기회 손실은?</div></div>
+        <div class="lens"><div class="ln">③ 소요 리소스</div><div class="ld">지금 해결하는 데 드는 시간·돈·인력</div></div>
+        <div class="lens"><div class="ln">④ 해결의 복잡성</div><div class="ld">몇 단계 거치는가? 복잡할수록 단순화 가치↑</div></div>
+        <div class="lens"><div class="ln">⑤ 정서적·사회적 감정</div><div class="ld">창피함, 불안, 두려움, 사회적 시선</div></div>
+        <div class="lens"><div class="ln">⑥ 특수한 제약·맥락</div><div class="ld">법규제·연령·지역 등 → 틈새 기회</div></div>
+      </div>
+      <div class="quote">
+        그리고 그 문제가 <b>Hair on Fire</b> (지금 당장 시급) / <b>Hard Fact</b> (당연시) / <b>Future Vision</b> (모르고 살아옴) 중 어디인지 분류.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step demo"><span class="num">1</span><h2>김덕진 교수 시연</h2></div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 2-1 · 6렌즈 문제 점수화</div>
+            <div class="prompt-sub">Block 1 결과를 그대로 이어 붙여서 ChatGPT에 던지기</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p21')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p21">아래는 내가 정의한 타겟 고객의 과업과 미충족 상황이야.
+[페르소나/과업]: {{B1_PERSONA}}
+[Desired Outcome / 대안재]: {{B1_OUTCOME}}
+
+이 고객이 겪는 문제를 아래 6렌즈로 1~5점 (1=매우 약함, 5=매우 강함) 점수화하고
+각 점수 옆에 근거를 한 줄씩 적어줘.
+
+| 렌즈 | 점수(1-5) | 근거 |
+|---|---|---|
+| ① 문제 발생 빈도 |  |  |
+| ② 문제가 만드는 임팩트 |  |  |
+| ③ 해결에 드는 리소스 |  |  |
+| ④ 해결의 복잡성 |  |  |
+| ⑤ 정서적·사회적 감정 |  |  |
+| ⑥ 특수한 제약·맥락 |  |  |
+
+마지막에 합계 점수와 "이 문제는 풀 만한가? Yes/No + 이유" 한 문단.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 2-2 · Hair on Fire / Hard Fact / Future Vision 분류</div>
+            <div class="prompt-sub">진단의 핵심 — 고객이 "지금" 행동하는 문제인가?</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p22')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p22">방금 점수화한 문제가 아래 3가지 중 어디에 해당하는지 판단하고,
+"왜 그렇게 판단했는지" 근거 3줄 이상으로 정리해줘.
+
+[Hair on Fire] — 고객이 명확하고 시급하게 인식 + 적극적으로 솔루션 찾는 중 (= Painkiller 필요)
+[Hard Fact] — 오래된 문제지만 익숙해져서 그냥 살고 있음 (= 더 나은 게 있어도 안 바꿈)
+[Future Vision] — 아직 문제 인식조차 없음 (= 마차 vs 자동차, 검색엔진 vs ChatGPT)
+
+마지막에 "이 분류에서 우리가 가져야 할 전략적 접근" 한 문단으로 알려줘.
+(예: Hair on Fire라면 → 마케팅 X, 검색 노출에 집중)</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 2-3 · Painkiller 후보 3개로 압축</div>
+            <div class="prompt-sub">막연한 문제를 "구체적인 1문장 문제"로 좁힌다</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p23')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p23">위 내용을 종합해서 이 페르소나가 겪는 "Painkiller가 필요한 핵심 문제" 후보를 3개 만들어줘.
+
+각 후보는 아래 형식으로 한 문장:
+"[타겟 고객]은 [기존 대안]을 쓸 때 [구체적 한계] 때문에 [기능적 또는 정서적 손실]을 겪는다."
+
+3개 후보 중 어떤 게 가장 '풀 만한 가치'가 있는지 너의 추천 1개 + 이유.
+(추천 근거에는 시장 크기보다 "고객이 돈 낼 가능성"을 기준으로 평가해줘.)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step practice"><span class="num">2</span><h2>본인 아이디어 실습 (10분)</h2></div>
+      <p class="lead">본인 페르소나로 위 3개 프롬프트 실행 → 가장 매력적인 문제 1개 확정.</p>
+
+      <div class="input-area">
+        <label>2-A. 6렌즈 점수 합계 (1~30점) + 가장 강한 렌즈 / 가장 약한 렌즈</label>
+        <textarea id="b2_score" placeholder="합계: 24/30&#10;가장 강한 렌즈: ⑤ 정서적·사회적 감정 (5점 — 자소서 떨어질 때 자존감 무너짐)&#10;가장 약한 렌즈: ① 빈도 (3점 — 시즌 사업, 연중 X)"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b2_score">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>2-B. Hair on Fire / Hard Fact / Future Vision 중 어디?</label>
+        <textarea id="b2_category" placeholder="Hair on Fire — 공채 시즌이라 검색량이 폭발하고, 학교 커뮤니티에 매일 자소서 첨삭 요청이 올라옴. 고객이 '지금 당장' 해결책을 찾고 있음."></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b2_category">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>2-C. 확정한 "Painkiller 핵심 문제" 1문장</label>
+        <textarea id="b2_problem" placeholder="지방대 4학년 취준생은 자소설닷컴 합격 자소서를 베껴 쓸 때 본인 경험과 어색하게 엮여 표절 위험과 자존감 손상을 동시에 겪는다."></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b2_problem">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+    </div>
+
+    <div class="complete-row" id="b2_complete_row">
+      <label><input type="checkbox" id="b2_done" onchange="toggleComplete('b2')"> Block 2 완료</label>
+      <div>
+        <button class="next-btn" onclick="goTab('b3')">▶ Block 3. CVP 선언문</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 3: CVP ============ -->
+  <section class="panel" id="b3">
+    <h1 class="h-title">Block 3. 고객가치제안(CVP) 선언문 — 한 문장으로 정의</h1>
+    <p class="h-sub">25분 · "기능·혜택이 아니라 '쓸모(가치)'를 한 문장으로"</p>
+
+    <div class="card">
+      <span class="pill theory">5분 이론 압축</span>
+      <h2 style="margin-top:8px">CVP 선언문 템플릿</h2>
+      <div class="cvp-template">
+        우리는 <strong>[결핍/문제를 겪는 목표 고객]</strong>이
+        <strong>[기존 대안재의 한계]</strong>에도 불구하고<br>
+        <strong>[우리만의 핵심 메커니즘/오퍼링]</strong>을 통해
+        <strong>[핵심 과업]</strong>을 해결하고<br>
+        <strong>[이상적 결과/쓸모]</strong>를 누리게 돕는 서비스입니다.
+      </div>
+      <details>
+        <summary>좋은 예시 보기 (Square / 샌드샵)</summary>
+        <div class="det-body">
+          <p><b>Square:</b> 카드 결제를 받고 싶지만 너무 높은 가입 기준이나 비싼 수수료로 카드결제를 받지 못하는 소상공인이, 휴대폰 이어잭에 꼽기만 하면 2.75% 수수료로 결제를 받을 수 있는 솔루션.</p>
+          <p><b>샌드샵:</b> 중고 아이폰을 팔고 싶지만 당근·번개장터의 번거로움·귀찮음에 시달리는 고객이, 핸드폰만 택배로 보내면 가격 측정부터 대신 팔아주는 위탁거래 서비스.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="step demo"><span class="num">1</span><h2>김덕진 교수 시연</h2></div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 3-1 · CVP 선언문 초안 3가지</div>
+            <div class="prompt-sub">한 번에 못 만든다. 변형을 비교하면서 톤을 잡는다.</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p31')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p31">아래 정보를 기반으로 고객가치제안(CVP) 선언문을 3가지 톤으로 만들어줘.
+
+[페르소나 + 과업]: {{B1_PERSONA}} / {{B1_JOBS}}
+[Desired Outcome + 대안재]: {{B1_OUTCOME}}
+[확정한 문제]: {{B2_PROBLEM}}
+
+선언문 템플릿:
+"우리는 [결핍/문제를 겪는 목표 고객]이 [기존 대안재의 한계]에도 불구하고
+[우리만의 핵심 메커니즘/오퍼링]을 통해 [핵심 과업]을 해결하고
+[이상적 결과/쓸모]를 누리게 돕는 서비스입니다."
+
+요청:
+1) 톤 A — 정통 컨설팅 스타일 (정확한 단어, 비교급)
+2) 톤 B — 친근한 카피라이팅 스타일 (입소문 잘 나는 한 줄)
+3) 톤 C — 투자자 피칭 스타일 (시장·근거 강조)
+
+각 톤별로 1~2문장 안. 모호한 형용사("최고", "혁신적") 금지. 비교급으로.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 3-2 · 점검 체크리스트로 자가 평가</div>
+            <div class="prompt-sub">AI가 자기 답을 비판하게 만든다 — 가장 강력한 사용법</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p32')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p32">방금 만든 CVP 선언문 3개를 아래 3가지 기준으로 1~5점 평가하고
+가장 점수가 높은 1개를 최종 추천해줘.
+
+[기준 1] 구매/이용 이유가 명확한가? (과업 수행 중심)
+[기준 2] 상황/맥락/배경이 구체적인가? (5W1H 어느 정도 보이는가)
+[기준 3] 비교급으로 표현되었는가? (원급·최상급 X, "기존 OOO보다 30% 빠르게" 같은 형식)
+
+마지막에 최종 추천 선언문 1개를 다듬어서 적어줘.
+그리고 그 선언문이 "왜 매력적인지" 한 문단으로 설명해줘.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 3-3 · 핵심 가정 3개 도출</div>
+            <div class="prompt-sub">선언문이 작동하려면 무엇이 '참'이어야 하는가? — 검증할 거리</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p33')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p33">방금 확정한 CVP 선언문이 실제로 작동하기 위해 반드시 '참'이어야 하는
+핵심 가정 3개를 뽑아줘.
+
+가정의 유형별로 1개씩:
+[가정 1] 고객 문제 가정 — 이 문제는 진짜 고객을 괴롭히고 있는가?
+[가정 2] 솔루션 가치 가정 — 우리 방식이 기존 대안보다 정말 더 낫다고 느낄까?
+[가정 3] 행동/수익 가정 — 고객이 실제로 돈을 내거나 행동을 바꿀까?
+
+각 가정 아래에:
+- "이 가정이 무너지면 일어나는 일" 1줄
+- "이 가정을 1주 안에 검증할 가장 싼 방법" 1줄 (인터뷰 5명, 랜딩페이지 등)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step practice"><span class="num">2</span><h2>본인 아이디어 실습 (10분)</h2></div>
+
+      <div class="input-area">
+        <label>3-A. 내 CVP 선언문 (최종 1문장)</label>
+        <textarea id="b3_cvp" placeholder="우리는 지방대 4학년 취준생이 자소설닷컴 합격 자소서를 베껴 쓸 때 겪는 표절 위험과 자존감 손상에도 불구하고, 본인의 실제 경험을 30분 인터뷰만으로 자소서 초안으로 변환하는 AI 코치를 통해, 5개 회사 자소서를 본인 목소리로 마감 안에 끝내고 '나도 쓸 만한 사람'이라는 자신감을 회복하게 돕는 서비스입니다."></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b3_cvp">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>3-B. 핵심 가정 3개 + 각 가정별 1주 안의 검증 방법</label>
+        <textarea id="b3_assumptions" placeholder="가정 1: 자소서를 베껴 쓰는 게 진짜 자존감 손상으로 이어진다 → 검증: 친구 5명에게 '자소설닷컴 쓸 때 기분' 인터뷰&#10;가정 2: 30분 인터뷰만으로 자소서 초안이 본인 목소리로 나온다 → 검증: 내 자소서로 직접 프로토타입 1번 돌려보기&#10;가정 3: 취준생이 자소서 코치에 1주 1만 원 낼 의향이 있다 → 검증: 인스타 광고 50명 노출 → 사전예약 폼 클릭률"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b3_assumptions">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+    </div>
+
+    <div class="complete-row" id="b3_complete_row">
+      <label><input type="checkbox" id="b3_done" onchange="toggleComplete('b3')"> Block 3 완료</label>
+      <div>
+        <button class="next-btn" onclick="goTab('b4')">▶ Block 4. TES + 솔루션 컨셉</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 4: TES + Solution ============ -->
+  <section class="panel" id="b4">
+    <h1 class="h-title">Block 4. TES + 솔루션 컨셉 1장</h1>
+    <p class="h-sub">25분 · "Trigger · Expectation · Structure로 구조적 점검 → 솔루션 컨셉을 한 장으로 그린다"</p>
+
+    <div class="card">
+      <span class="pill theory">5분 이론 압축</span>
+      <h2 style="margin-top:8px">TES 프레임워크</h2>
+      <div class="theory-grid">
+        <div class="theory-box"><h4>Trigger (트리거)</h4><p>"왜 지금 행동하는가?" 생애 이벤트 / 고통 임계점 / 대안 붕괴 / 외부 충격 / 현재 압박 / 기회 발견</p></div>
+        <div class="theory-box purple"><h4>Expectation (기대)</h4><p>"왜 이걸 선택하는가?" 고객이 이미 당연하다고 여기는 기준값 + 우리만의 단 하나의 매력</p></div>
+        <div class="theory-box gold"><h4>Structure (구조)</h4><p>"구조적으로 성장 가능한가?" 거대한 TAM · 빠른 성장 구조 (대학생이 졸업하면 직장인이 됨 같은 자연 확장)</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step demo"><span class="num">1</span><h2>김덕진 교수 시연</h2></div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 4-1 · Trigger 6유형 진단</div>
+            <div class="prompt-sub">"지금" 행동을 만드는 트리거가 명확한가?</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p41')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p41">아래 CVP 선언문을 기반으로 Trigger 6유형 중 어디에 해당하는지 점수화해줘.
+
+[CVP 선언문]: {{B3_CVP}}
+
+| 트리거 유형 | 적합도(1-5) | 구체적 상황 묘사 |
+|---|---|---|
+| ① 생애 이벤트 (졸업·취업·결혼·이사 등) |  |  |
+| ② 고통의 임계점 (참다못해 폭발하는 순간) |  |  |
+| ③ 기존 대안의 붕괴 (쓰던 게 갑자기 안 됨) |  |  |
+| ④ 외부 환경 충격 (규제·기술·코로나 같은 거시) |  |  |
+| ⑤ 현재 상황의 압박 (마감·시즌·평가) |  |  |
+| ⑥ 기회 발견 (새로운 기회를 알게 됨) |  |  |
+
+마지막에:
+- 가장 강력한 트리거 1개
+- 그 트리거가 발생하는 "구체적 순간" (시점·장소·심리 상태)을 영화 한 컷처럼 묘사</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 4-2 · 솔루션 컨셉 1장 (User Flow + Killer Feature)</div>
+            <div class="prompt-sub">머릿속 솔루션을 5단계 흐름으로 시각화</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p42')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p42">아래 CVP 선언문을 기반으로 솔루션 컨셉을 1장으로 정리해줘.
+
+[CVP 선언문]: {{B3_CVP}}
+
+[1] 솔루션 작동 프로세스 (5단계 User Flow)
+- 각 단계: "고객 액션" → "시스템 반응" → "고객이 받는 결과값" 형식
+- 예: ① 자소서 마감 임박 → 앱 진입 → '회사 + 직무' 입력 → 5분 인터뷰 시작
+        ② 인터뷰 응답 → AI가 STAR 구조로 정리 → 자소서 초안 미리보기
+
+[2] 핵심 메커니즘 한 문장
+- "우리는 [기존 방식] 대신 [새로운 접근]을 통해 [문제]를 해결한다" 형식
+
+[3] Killer Feature 1개
+- 이 기능 없으면 서비스가 의미 없는 단 하나의 기능
+- 그 Killer Feature가 기능적/정서적/사회적 과업을 어떻게 해소하는지 각 1줄
+
+[4] 가장 큰 위험 1개
+- "이 솔루션이 시장에 안 먹힐 가장 큰 이유" 솔직하게</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <div class="prompt-title">프롬프트 4-3 · Magic Moment 4단계 설계</div>
+            <div class="prompt-sub">고객이 "어, 이거 다르다"라고 느끼는 순간을 영화처럼 설계</div>
+          </div>
+          <div class="prompt-actions">
+            <button class="prompt-btn" onclick="copyPrompt(this,'p43')">복사</button>
+            <button class="prompt-btn alt" onclick="openGPT()">ChatGPT 열기</button>
+          </div>
+        </div>
+<div class="prompt-body" id="p43">아래 솔루션의 "고객 가치 경험 (Value Experience)" 4단계를 영화 한 컷씩 묘사해줘.
+
+[CVP 선언문]: {{B3_CVP}}
+
+[1단계 · 진입 상황 및 결핍의 트리거]
+- 고객이 일상에서 문제를 만나 "안 되겠다"라고 느끼는 구체적 순간 (시·공간·심리 묘사)
+
+[2단계 · 첫 대면과 기대감]
+- 우리 서비스를 처음 발견했을 때 "어? 이건 좀 다른데?"라고 느끼게 만드는 첫인상·약속
+
+[3단계 · 핵심 가치 경험 (Magic Moment)]
+- 사용 중 처음으로 "와, 진짜 되네"라고 감탄하는 순간 (가장 중요)
+
+[4단계 · 전환의 확신]
+- "이제 예전 방식으로는 못 돌아가겠다"라고 결심하게 되는 정체성 변화
+
+각 단계는 최소 3문장 이상, 감각적·구체적으로 묘사해줘. (제품 자랑 X, 고객 시점 O)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step practice"><span class="num">2</span><h2>본인 아이디어 실습 (10분)</h2></div>
+
+      <div class="input-area">
+        <label>4-A. 가장 강력한 트리거 1개 + 그 순간 묘사</label>
+        <textarea id="b4_trigger" placeholder="현재 상황의 압박 (5점) — 공채 마감 1주 전 일요일 새벽 2시, 자취방에서 노트북 모니터에 빈 자소서 5개를 띄워놓고 라면 봉지를 만지작거리며 '이번엔 진짜 끝장이다' 하는 순간."></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b4_trigger">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>4-B. 5단계 User Flow + Killer Feature 1개</label>
+        <textarea id="b4_flow" placeholder="① 회사·직무 입력 → AI가 5분 음성 인터뷰 시작&#10;② 인터뷰 응답 → AI가 STAR 구조로 자동 정리&#10;③ 자소서 초안 미리보기 → 본인 톤 조절 슬라이더 (격식/친근)&#10;④ 최종 다듬기 → 표절 검사 자동 통과 확인&#10;⑤ 회사별 맞춤 키워드 자동 삽입 → 완성&#10;Killer Feature: 5분 음성 인터뷰로 본인 STAR 경험 자동 추출"></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b4_flow">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+
+      <div class="input-area">
+        <label>4-C. Magic Moment 1문단 (3단계 중 핵심 가치 경험)</label>
+        <textarea id="b4_magic" placeholder="5분 인터뷰가 끝나고 화면에 떠오른 자소서 초안을 처음 보는 순간. '내가 1학년 때 동아리에서 했던 그 일이 이렇게 자소서 문장이 되는구나' 하고 놀란다. 베껴 쓴 게 아닌데도 술술 읽힌다. 갑자기 다른 4개 회사 자소서도 빨리 만들고 싶어진다."></textarea>
+        <div class="input-meta"><span class="char-count" data-target="b4_magic">0자</span><span class="saved">저장됨 ✓</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>마무리 — 다음 30일 플랜</h2>
+      <ul class="checklist">
+        <li>1주차: 본인이 정의한 페르소나에 가까운 사람 <b>5명 직접 인터뷰</b> (Block 3에서 도출한 가정 1·2 검증)</li>
+        <li>2주차: 가장 강력한 대안재를 <b>본인이 직접 써보기</b> + 한계 정리</li>
+        <li>3주차: Magic Moment를 <b>종이 프로토타입 또는 노션 페이지</b>로 시각화 → 친구 3명에게 보여주고 반응 기록</li>
+        <li>4주차: 학교 친구 10명에게 <b>무료 베타</b> 제공 → "돈 낼 의향" 1~10점 질문</li>
+      </ul>
+    </div>
+
+    <div class="complete-row" id="b4_complete_row">
+      <label><input type="checkbox" id="b4_done" onchange="toggleComplete('b4')"> Block 4 완료</label>
+      <div>
+        <button class="next-btn" onclick="downloadResult()">📥 결과지(.md) 다운로드</button>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside>
+    <h3>오늘의 아이디어</h3>
+    <div class="idea-box">
+      <textarea class="idea" id="my_idea" placeholder="예) 지방 출신 자취 대학생을 위한 식단 관리 AI 코치"></textarea>
+      <div class="meta">한 줄로 본인 아이디어를 적으세요. 모든 프롬프트에서 자동 치환됩니다.</div>
+    </div>
+
+    <h3>진행 현황</h3>
+    <ul id="progressList" style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2);line-height:1.9">
+      <li id="li_b1">Block 1. JTBD</li>
+      <li id="li_b2">Block 2. 6렌즈</li>
+      <li id="li_b3">Block 3. CVP</li>
+      <li id="li_b4">Block 4. TES + 솔루션</li>
+    </ul>
+
+    <button class="download-btn" onclick="downloadResult()">📥 결과지(.md) 다운로드</button>
+    <button class="reset-btn" onclick="resetAll()">🗑 전체 초기화</button>
+
+    <div style="font-size:11.5px;color:var(--grey);margin-top:14px;line-height:1.6">
+      ITCL · IT커뮤니케이션연구소<br>
+      서울시립대 · 김덕진 교수
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast">복사됨 ✓</div>
+
+<script>
+const STORAGE_KEY = 'uos-ai-ideation:';
+
+const FIELDS = ['my_idea','b1_persona','b1_jobs','b1_outcome','b2_score','b2_category','b2_problem','b3_cvp','b3_assumptions','b4_trigger','b4_flow','b4_magic'];
+const DONE_KEYS = ['b1_done','b2_done','b3_done','b4_done'];
+
+// ---- Tab switching ----
+function goTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.tab[data-tab="'+id+'"]').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>goTab(t.dataset.tab));
+});
+
+// ---- Load + Save ----
+function loadAll(){
+  FIELDS.forEach(k=>{
+    const v = localStorage.getItem(STORAGE_KEY+k);
+    if(v!==null){
+      const el = document.getElementById(k);
+      if(el) el.value = v;
+    }
+  });
+  DONE_KEYS.forEach(k=>{
+    const v = localStorage.getItem(STORAGE_KEY+k);
+    if(v==='1'){
+      const el = document.getElementById(k);
+      if(el){ el.checked = true; markTabDone(k.replace('_done','')); }
+    }
+  });
+  updateProgress();
+  updateAllCharCounts();
+}
+
+let saveTimer={};
+function autoSave(id){
+  clearTimeout(saveTimer[id]);
+  saveTimer[id]=setTimeout(()=>{
+    localStorage.setItem(STORAGE_KEY+id,document.getElementById(id).value);
+    showSaved(id);
+  },350);
+}
+function showSaved(id){
+  const wrap = document.getElementById(id).closest('.input-area, .idea-box');
+  if(!wrap) return;
+  const s = wrap.querySelector('.saved');
+  if(s){ s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),1200); }
+}
+
+FIELDS.forEach(id=>{
+  document.addEventListener('input',e=>{
+    if(e.target && e.target.id===id){
+      autoSave(id);
+      updateCharCount(id);
+    }
+  });
+});
+
+function updateCharCount(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const cc = document.querySelector('.char-count[data-target="'+id+'"]');
+  if(cc) cc.textContent = (el.value||'').length+'자';
+}
+function updateAllCharCounts(){
+  document.querySelectorAll('.char-count').forEach(c=>updateCharCount(c.dataset.target));
+}
+
+// ---- Copy prompt with idea injection ----
+function copyPrompt(btn,promptId){
+  const raw = document.getElementById(promptId).innerText;
+  const idea = (document.getElementById('my_idea').value||'(아이디어를 사이드바에 적어주세요)').trim();
+  const b1p = (document.getElementById('b1_persona').value||'').trim();
+  const b1j = (document.getElementById('b1_jobs').value||'').trim();
+  const b1o = (document.getElementById('b1_outcome').value||'').trim();
+  const b2p = (document.getElementById('b2_problem').value||'').trim();
+  const b3c = (document.getElementById('b3_cvp').value||'').trim();
+
+  let text = raw
+    .replaceAll('{{IDEA}}', idea)
+    .replaceAll('{{B1_PERSONA}}', b1p || '(Block 1-A에 페르소나 정리 후 다시 복사)')
+    .replaceAll('{{B1_JOBS}}', b1j || '(Block 1-B에 과업 정리 후 다시 복사)')
+    .replaceAll('{{B1_OUTCOME}}', b1o || '(Block 1-C에 정리 후 다시 복사)')
+    .replaceAll('{{B2_PROBLEM}}', b2p || '(Block 2-C에 문제 정리 후 다시 복사)')
+    .replaceAll('{{B3_CVP}}', b3c || '(Block 3-A에 CVP 정리 후 다시 복사)');
+
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='복사됨 ✓';
+    showToast('복사 완료 — ChatGPT에 붙여넣으세요');
+    setTimeout(()=>btn.textContent='복사',1400);
+  });
+}
+function openGPT(){ window.open('https://chatgpt.com','_blank','noopener'); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ---- Complete + progress ----
+function toggleComplete(block){
+  const k = block+'_done';
+  const checked = document.getElementById(k).checked;
+  localStorage.setItem(STORAGE_KEY+k, checked?'1':'0');
+  markTabDone(block, checked);
+  updateProgress();
+  const row = document.getElementById(block+'_complete_row');
+  if(row) row.classList.toggle('done',checked);
+}
+function markTabDone(block,checked=true){
+  const tab = document.querySelector('.tab[data-tab="'+block+'"]');
+  if(tab){ if(checked){ tab.classList.add('done'); } else { tab.classList.remove('done'); } }
+  const li = document.getElementById('li_'+block);
+  if(li){
+    li.style.color = checked?'var(--green)':'';
+    li.style.fontWeight = checked?'700':'';
+    li.style.textDecoration = checked?'line-through':'';
+  }
+}
+function updateProgress(){
+  const total = 4;
+  let done = 0;
+  ['b1','b2','b3','b4'].forEach(b=>{
+    if((localStorage.getItem(STORAGE_KEY+b+'_done'))==='1') done++;
+  });
+  const pct = (done/total)*100;
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('progressText').textContent = done+' / '+total+' 완료';
+}
+
+// ---- Download result ----
+function downloadResult(){
+  const get = id => (document.getElementById(id).value||'').trim();
+  const date = new Date().toISOString().slice(0,10);
+  const md =
+`# AI 신사업 아이디어 탐색 결과지
+
+**작성일**: ${date}
+**워크샵**: 서울시립대 · 김덕진 교수 · 120분 실습
+**도구**: ChatGPT (린스프린트 BM 프레임워크 기반)
+
+---
+
+## 🎯 오늘의 아이디어
+
+${get('my_idea') || '_(빈칸)_'}
+
+---
+
+## Block 1. JTBD — 고객·과업·대안재
+
+### 1-A. 타겟 고객 페르소나
+${get('b1_persona') || '_(빈칸)_'}
+
+### 1-B. 기능적 / 정서적 / 사회적 과업
+${get('b1_jobs') || '_(빈칸)_'}
+
+### 1-C. Desired Outcome + 대안재 + 한계
+${get('b1_outcome') || '_(빈칸)_'}
+
+---
+
+## Block 2. 문제 진단 6렌즈
+
+### 2-A. 6렌즈 점수 합계
+${get('b2_score') || '_(빈칸)_'}
+
+### 2-B. Hair on Fire / Hard Fact / Future Vision
+${get('b2_category') || '_(빈칸)_'}
+
+### 2-C. 확정한 Painkiller 핵심 문제
+${get('b2_problem') || '_(빈칸)_'}
+
+---
+
+## Block 3. 고객가치제안(CVP) 선언문
+
+### 3-A. CVP 선언문 (최종)
+${get('b3_cvp') || '_(빈칸)_'}
+
+### 3-B. 핵심 가정 3개 + 검증 방법
+${get('b3_assumptions') || '_(빈칸)_'}
+
+---
+
+## Block 4. TES + 솔루션 컨셉
+
+### 4-A. 가장 강력한 트리거 + 순간 묘사
+${get('b4_trigger') || '_(빈칸)_'}
+
+### 4-B. User Flow + Killer Feature
+${get('b4_flow') || '_(빈칸)_'}
+
+### 4-C. Magic Moment (핵심 가치 경험)
+${get('b4_magic') || '_(빈칸)_'}
+
+---
+
+## 다음 30일 플랜
+
+- [ ] **1주차** — 페르소나 5명 직접 인터뷰 (가정 1·2 검증)
+- [ ] **2주차** — 가장 강력한 대안재 본인이 직접 써보기 + 한계 정리
+- [ ] **3주차** — Magic Moment 종이/노션 프로토타입 → 친구 3명 반응 기록
+- [ ] **4주차** — 학교 친구 10명 무료 베타 → "돈 낼 의향" 1-10점
+
+---
+
+_ITCL · IT커뮤니케이션연구소 · 김덕진 교수_
+`;
+  const blob = new Blob([md],{type:'text/markdown;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safe = (get('my_idea')||'idea').slice(0,30).replace(/[^\w가-힣]/g,'_');
+  a.href = url;
+  a.download = `AI신사업_${safe}_${date}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('결과지 다운로드 완료 ✓');
+}
+
+// ---- Reset ----
+function resetAll(){
+  if(!confirm('정말 모든 입력을 초기화할까요? (되돌릴 수 없습니다)')) return;
+  FIELDS.forEach(k=>{
+    localStorage.removeItem(STORAGE_KEY+k);
+    const el = document.getElementById(k); if(el) el.value='';
+  });
+  DONE_KEYS.forEach(k=>{
+    localStorage.removeItem(STORAGE_KEY+k);
+    const el = document.getElementById(k); if(el) el.checked=false;
+    const block = k.replace('_done','');
+    markTabDone(block,false);
+    const row = document.getElementById(block+'_complete_row');
+    if(row) row.classList.remove('done');
+  });
+  updateProgress();
+  updateAllCharCounts();
+  showToast('초기화 완료');
+  goTab('welcome');
+}
+
+loadAll();
+</script>
+</body>
+</html>
